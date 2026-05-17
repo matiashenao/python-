@@ -1,0 +1,36 @@
+# 🛑 .gitignore (MUY IMPORTANTE)
+venv/
+env/
+
+# Python
+__pycache__/
+*.pyc
+
+# Variables sensibles
+.env
+
+# Archivos personales
+*.txt
+chat.txt
+chat_con_manuela.txt
+chat_con_manuela_limpio.txt
+
+conversaciones/
+datos_privados/
+interfaces_ideas/
+
+# Mac
+.DS_Store
+
+# Logs
+*.log
+
+# Audio
+*.mp3
+*.wav
+
+.env
+__pycache__/
+*.pyc
+uploads/
+static/audio/

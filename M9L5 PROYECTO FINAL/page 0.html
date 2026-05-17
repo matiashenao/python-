@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Prototype Generator for Product Teams | Magic Patterns</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#395AC7',
+                        accent: '#1C2024',
+                        background: '#FCFCFD',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#FCFCFD] text-[#1C2024] font-sans antialiased">
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-8">
+                    <a href="/" class="flex items-center">
+                        <img src="https://www.magicpatterns.com/magicpatterns_logo_light.svg" alt="Magic Patterns Logo" class="h-8">
+                    </a>
+                    <div class="hidden md:flex items-center gap-6">
+                        <a href="#" class="text-sm font-medium text-gray-700 hover:text-gray-900">Product</a>
+                        <a href="#" class="text-sm font-medium text-gray-700 hover:text-gray-900">Pricing</a>
+                        <a href="#" class="text-sm font-medium text-gray-700 hover:text-gray-900">Resources</a>
+                        <a href="#" class="text-sm font-medium text-gray-700 hover:text-gray-900">Changelog</a>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <a href="#" class="hidden sm:block text-sm font-medium text-gray-700 hover:text-gray-900">Sign in</a>
+                    <button class="bg-[#1C2024] text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-800 transition-colors">
+                        Get Started for Free
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Announcement Banner -->
+    <div class="fixed top-16 left-0 right-0 z-40 bg-gradient-to-r from-blue-50 to-indigo-50 border-b border-blue-100">
+        <a href="#" class="flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium text-blue-900 hover:bg-blue-100/50 transition-colors">
+            <span>✨ New: AI-powered component generation is now live</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+            </svg>
+        </a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-16 px-4 sm:px-6 lg:px-8 max-h-[900px]">
+        <div class="max-w-5xl mx-auto">
+            <div class="flex flex-col items-start sm:items-center justify-center">
+                <h1 class="text-[58px] sm:text-[72px] leading-none tracking-tighter font-bold text-center max-w-4xl">
+                    <span class="md:hidden">Generate prototypes from prompts</span>
+                    <span class="hidden md:block">Generate prototypes<br>from prompts</span>
+                </h1>
+                <p class="text-lg sm:text-xl text-gray-600 mt-6 text-center max-w-2xl">
+                    <span class="hidden md:block">AI prototyping tool to turn prompts into production-ready UI. Use your design system, generate prototypes fast, and collaborate.</span>
+                    <span class="md:hidden">AI prototyping tool to turn prompts into production-ready UI.</span>
+                </p>
+
+                <!-- Prompt Input -->
+                <div class="w-full max-w-3xl mt-8">
+                    <div class="bg-white rounded-2xl shadow-lg border border-gray-200 p-4">
+                        <div class="min-h-[120px] mb-3">
+                            <textarea 
+                                placeholder="Describe the UI you want to build..."
+                                class="w-full h-full min-h-[100px] text-base resize-none border-none outline-none placeholder-gray-400"
+                            ></textarea>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-4">
+                                <button class="p-2 hover:bg-gray-100 rounded-lg transition-colors">
+                                    <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <button class="bg-[#1C2024] text-white px-6 py-2.5 rounded-lg font-medium hover:bg-gray-800 transition-colors flex items-center gap-2">
+                                    <span>Generate</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Example Prompts -->
+                <div class="hidden sm:flex flex-col items-center gap-3 mt-6 max-w-3xl">
+                    <div class="flex justify-center gap-2 flex-wrap">
+                        <button class="bg-[#EDF2FE] text-[#3A5BC7] px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-100 transition-colors flex items-center gap-2 border border-[#C1D0FF]">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                            </svg>
+                            <span>Dashboard with charts</span>
+                        </button>
+                        <button class="bg-[#EDF2FE] text-[#3A5BC7] px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-100 transition-colors flex items-center gap-2 border border-[#C1D0FF]">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                            </svg>
+                            <span>E-commerce product page</span>
+                        </button>
+                        <button class="bg-[#EDF2FE] text-[#3A5BC7] px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-100 transition-colors flex items-center gap-2 border border-[#C1D0FF]">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                            </svg>
+                            <span>User profile settings</span>
+                        </button>
+                    </div>
+                    <div class="flex justify-center gap-2 flex-wrap">
+                        <button class="bg-[#EDF2FE] text-[#3A5BC7] px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-100 transition-colors flex items-center gap-2 border border-[#C1D0FF]">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                            <span>Email newsletter signup</span>
+                        </button>
+                        <button class="bg-[#EDF2FE] text-[#3A5BC7] px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-100 transition-colors flex items-center gap-2 border border-[#C1D0FF]">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"></path>
+                            </svg>
+                            <span>Landing page hero section</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trusted By Section -->
+    <section class="py-12 px-4 sm:px-6 lg:px-8 max-h-[400px]">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col items-center justify-center">
+                <p class="text-sm md:text-base font-medium text-gray-500 mb-8">Trusted by product teams at</p>
+                
+                <!-- Mobile Grid (3 columns) -->
+                <div class="grid md:hidden grid-cols-3 gap-8 items-center justify-items-center w-full max-w-2xl">
+                    <img src="https://www.magicpatterns.com/logos/doorash-bw.svg" alt="DoorDash" class="h-6 opacity-60 hover:opacity-100 transition-opacity">
+                    <img src="https://www.magicpatterns.com/logos/kpmg-bw.svg" alt="KPMG" class="h-6 opacity-60 hover:opacity-100 transition-opacity">
+                    <img src="https://www.magicpatterns.com/_next/image?url=%2Flogos%2Ffm-logo-bw.png&w=256&q=75" alt="FM" class="h-6 opacity-60 hover:opacity-100 transition-opacity">
+                    <img src="https://www.magicpatterns.com/logos/vapi-bw.svg" alt="Vapi" class="h-6 opacity-60 hover:opacity-100 transition-opacity">
+                    <img src="https://www.magicpatterns.com/logos/granola-bw.svg" alt="Granola" class="h-6 opacity-60 hover:opacity-100 transition-opacity">
+                    <img src="https://www.magicpatterns.com/logos/lendi-bw.svg" alt="Lendi" class="h-6 opacity-60 hover:opacity-100 transition-opacity">
+                </div>
+
+                <!-- Desktop Grid (5 columns) -->
+                <div class="hidden md:grid grid-cols-5 gap-12 items-center justify-items-center w-full max-w-5xl">
+                    <img src="https://www.magicpatterns.com/logos/doorash-bw.svg" alt="DoorDash" class="h-7 opacity-60 hover:opacity-100 transition-opacity">
+                    <img src="https://www.magicpatterns.com/logos/kpmg-bw.svg" alt="KPMG" class="h-7 opacity-60 hover:opacity-100 transition-opacity">
+                    <img src="https://www.magicpatterns.com/_next/image?url=%2Flogos%2Ffm-logo-bw.png&w=256&q=75" alt="FM" class="h-7 opacity-60 hover:opacity-100 transition-opacity">
+                    <img src="https://www.magicpatterns.com/logos/vapi-bw.svg" alt="Vapi" class="h-7 opacity-60 hover:opacity-100 transition-opacity">
+                    <img src="https://www.magicpatterns.com/logos/ovative-bw.svg" alt="Ovative" class="h-7 opacity-60 hover:opacity-100 transition-opacity">
+                    <img src="https://www.magicpatterns.com/logos/granola-bw.svg" alt="Granola" class="h-7 opacity-60 hover:opacity-100 transition-opacity">
+                    <img src="https://www.magicpatterns.com/logos/luthor-bw.svg" alt="Luthor" class="h-7 opacity-60 hover:opacity-100 transition-opacity">
+                    <img src="https://www.magicpatterns.com/logos/lendi-bw.svg" alt="Lendi" class="h-7 opacity-60 hover:opacity-100 transition-opacity">
+                    <img src="https://www.magicpatterns.com/logos/origami-risk-bw.svg" alt="Origami Risk" class="h-7 opacity-60 hover:opacity-100 transition-opacity">
+                    <img src="https://www.magicpatterns.com/logos/zeal-logo-bw-1.svg" alt="Zeal" class="h-7 opacity-60 hover:opacity-100 transition-opacity">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Grid Section -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8 max-h-[1200px]">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Feature Card 1: Music Player -->
+                <div class="bg-gradient-to-br from-purple-500 via-pink-500 to-orange-400 rounded-3xl overflow-hidden shadow-lg">
+                    <div class="p-8 h-[400px] flex flex-col">
+                        <div class="flex-1 flex items-center justify-center">
+                            <div class="relative">
+                                <div class="w-32 h-32 relative">
+                                    <div class="absolute inset-0 bg-gradient-to-br from-purple-600 to-pink-600 rounded-full blur-2xl opacity-50"></div>
+                                    <div class="absolute inset-0 flex items-center justify-center">
+                                        <div class="flex gap-1.5">
+                                            <div class="w-1 h-8 bg-white rounded-full"></div>
+                                            <div class="w-1 h-12 bg-white rounded-full"></div>
+                                            <div class="w-1 h-6 bg-white rounded-full"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-6 mt-8 ml-8">
+                                    <button class="w-10 h-10 flex items-center justify-center text-white/70 hover:text-white">
+                                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M6 6h2v12H6zm10 0h2v12h-2z"></path>
+                                        </svg>
+                                    </button>
+                                    <button class="w-12 h-12 flex items-center justify-center bg-white rounded-full text-purple-600 shadow-lg">
+                                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M8 5v14l11-7z"></path>
+                                        </svg>
+                                    </button>
+                                    <button class="w-10 h-10 flex items-center justify-center text-white/70 hover:text-white">
+                                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"></path>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-6">
+                            <p class="text-white/80 text-sm font-semibold mb-1">COMPONENTS</p>
+                            <h3 class="text-white text-2xl font-bold mb-2">Beautiful UI components</h3>
+                            <p class="text-white/90 text-base">Generate polished components with modern design patterns</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature Card 2: 3D Visualization -->
+                <div class="bg-gradient-to-br from-blue-500 to-cyan-400 rounded-3xl overflow-hidden shadow-lg">
+                    <div class="p-8 h-[400px] flex flex-col">
+                        <div class="flex-1 flex items-center justify-center relative">
+                            <img src="https://www.magicpatterns.com/_next/image?url=https%3A%2F%2Fcdn.magicpatterns.com%2Fspline.png&w=3840&q=75" alt="3D Visualization" class="absolute top-0 left-0 w-full h-full object-contain">
+                        </div>
+                        <div class="mt-6">
+                            <p class="text-white/80 text-sm font-semibold mb-1">VISUALIZATION</p>
+                            <h3 class="text-white text-2xl font-bold mb-2">3D & Interactive</h3>
+                            <p class="text-white/90 text-base">Create immersive 3D experiences and interactive prototypes</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature Card 3: AI Generation -->
+                <div class="bg-gradient-to-br from-indigo-500 to-purple-500 rounded-3xl overflow-hidden shadow-lg">
+                    <div class="p-8 h-[400px] flex flex-col">
+                        <div class="flex-1 flex items-center justify-center">
+                            <div class="w-full max-w-sm">
+                                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 mb-4">
+                                    <div class="flex items-center justify-center gap-2 mb-4">
+                                        <div class="w-8 h-8 bg-white/20 rounded-lg flex items-center justify-center">
+                                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                            </svg>
+                                        </div>
+                                        <span class="text-white font-medium">AI Assistant</span>
+                                    </div>
+                                </div>
+                                <div class="bg-white/10 backdrop-blur-sm rounded-xl px-4 py-3 flex items-center justify-between">
+                                    <span class="text-white/90 text-sm">Generating your design...</span>
+                                    <div class="flex gap-1">
+                                        <div class="w-2 h-2 bg-white rounded-full animate-pulse"></div>
+                                        <div class="w-2 h-2 bg-white rounded-full animate-pulse" style="animation-delay: 0.2s"></div>
+                                        <div class="w-2 h-2 bg-white rounded-full animate-pulse" style="animation-delay: 0.4s"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-6">
+                            <p class="text-white/80 text-sm font-semibold mb-1">AI POWERED</p>
+                            <h3 class="text-white text-2xl font-bold mb-2">
+                                <span class="hidden md:block">Instant AI generation</span>
+                                <span class="md:hidden">AI generation</span>
+                            </h3>
+                            <p class="text-white/90 text-base">Transform ideas into designs in seconds with AI</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature Card 4: Multiplayer -->
+                <div class="bg-gradient-to-br from-green-400 to-emerald-500 rounded-3xl overflow-hidden shadow-lg">
+                    <div class="p-8 h-[400px] flex flex-col">
+                        <div class="flex-1 flex items-center justify-center">
+                            <img src="https://www.magicpatterns.com/marketing/Multiplayer.png" alt="Multiplayer Collaboration" class="w-full max-w-xs">
+                        </div>
+                        <div class="mt-6">
+                            <p class="text-white/80 text-sm font-semibold mb-1">COLLABORATION</p>
+                            <h3 class="text-white text-2xl font-bold mb-2">
+                                <span class="hidden md:block">Real-time multiplayer</span>
+                                <span class="md:hidden">Multiplayer</span>
+                            </h3>
+                            <p class="text-white/90 text-base">Collaborate with your team in real-time</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature Card 5: Architecture -->
+                <div class="bg-gradient-to-br from-slate-700 to-slate-900 rounded-3xl overflow-hidden shadow-lg">
+                    <div class="p-8 h-[400px] flex flex-col">
+                        <div class="flex-1 flex items-center justify-center">
+                            <svg class="w-48 h-48 text-blue-400" viewBox="0 0 200 200" fill="none">
+                                <circle cx="100" cy="100" r="60" stroke="currentColor" stroke-width="2" fill="none" opacity="0.3"/>
+                                <circle cx="100" cy="100" r="40" stroke="currentColor" stroke-width="2" fill="none" opacity="0.5"/>
+                                <circle cx="100" cy="100" r="20" stroke="currentColor" stroke-width="2" fill="none"/>
+                                <rect x="90" y="90" width="20" height="20" fill="currentColor" rx="2"/>
+                                <circle cx="100" cy="40" r="4" fill="currentColor"/>
+                                <circle cx="100" cy="160" r="4" fill="currentColor"/>
+                                <circle cx="40" cy="100" r="4" fill="currentColor"/>
+                                <circle cx="160" cy="100" r="4" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <div class="mt-6">
+                            <p class="text-white/80 text-sm font-semibold mb-1">ARCHITECTURE</p>
+                            <h3 class="text-white text-2xl font-bold mb-2">
+                                <span class="hidden md:block">Production-ready code</span>
+                                <span class="md:hidden">Production code</span>
+                            </h3>
+                            <p class="text-white/90 text-base">Export clean, maintainable code for your stack</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature Card 6: Your Components -->
+                <div class="bg-gradient-to-br from-amber-400 to-orange-500 rounded-3xl overflow-hidden shadow-lg">
+                    <div class="p-8 h-[400px] flex flex-col">
+                        <div class="flex-1 flex items-center justify-center">
+                            <img src="https://www.magicpatterns.com/marketing/YourComponents.png" alt="Your Components" class="w-full max-w-xs">
+                        </div>
+                        <div class="mt-6">
+                            <p class="text-white/80 text-sm font-semibold mb-1">CUSTOMIZATION</p>
+                            <h3 class="text-white text-2xl font-bold mb-2">Use your components</h3>
+                            <p class="text-white/90 text-base">Import and use your existing design system</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8 max-h-[1000px] overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Built by the community</h2>
+                <p class="text-xl text-gray-600">Thousands of prototypes created every day</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-200 hover:shadow-xl transition-shadow">
+                    <img src="https://www.magicpatterns.com/_next/image?url=https%3A%2F%2Fcdn.magicpatterns.com%2Fpatterns%2Fartifact%2Fc1b771f8-c99a-4974-9af5-0c68f7b2f2ec%2F1733473364488.png&w=3840&q=75" alt="Dashboard" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <div class="flex items-center gap-3">
+                            <img src="https://cdn.magicpatterns.com/marketing-avatars/travis-tyler.jpeg" alt="User" class="w-10 h-10 rounded-full">
+                            <div>
+                                <p class="font-semibold text-sm">Analytics Dashboard</p>
+                                <p class="text-xs text-gray-500">by Travis Tyler</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-200 hover:shadow-xl transition-shadow">
+                    <img src="https://www.magicpatterns.com/_next/image?url=https%3A%2F%2Fcdn.magicpatterns.com%2Fpreviews%2Fartifact%2F64b57252-6bc7-44e2-9234-74fa14cc6b4c.png&w=3840&q=75" alt="E-commerce" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <div class="flex items-center gap-3">
+                            <img src="https://cdn.magicpatterns.com/marketing-avatars/preston-zhu.jpeg" alt="User" class="w-10 h-10 rounded-full">
+                            <div>
+                                <p class="font-semibold text-sm">Product Catalog</p>
+                                <p class="text-xs text-gray-500">by Preston Zhu</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-200 hover:shadow-xl transition-shadow">
+                    <img src="https://www.magicpatterns.com/_next/image?url=https%3A%2F%2Fcdn.magicpatterns.com%2Fpatterns%2Fartifact%2F96195e88-349f-42fb-9ba1-a35c31e9100b%2F1737764393172.png&w=3840&q=75" alt="Social" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <div class="flex items-center gap-3">
+                            <img src="https://cdn.magicpatterns.com/marketing-avatars/evan-dhillon.jpeg" alt="User" class="w-10 h-10 rounded-full">
+                            <div>
+                                <p class="font-semibold text-sm">Social Feed</p>
+                                <p class="text-xs text-gray-500">by Evan Dhillon</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-200 hover:shadow-xl transition-shadow">
+                    <img src="https://www.magicpatterns.com/_next/image?url=https%3A%2F%2Fcdn.magicpatterns.com%2Fpreviews%2Fartifact%2F25a5bd49-b734-4c37-b271-54e9d455cb73.png&w=3840&q=75" alt="Landing" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <div class="flex items-center gap-3">
+                            <img src="https://cdn.magicpatterns.com/marketing-avatars/Collin-Toyn.jpeg" alt="User" class="w-10 h-10 rounded-full">
+                            <div>
+                                <p class="font-semibold text-sm">Landing Page</p>
+                                <p class="text-xs text-gray-500">by Collin Toyn</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-200 hover:shadow-xl transition-shadow">
+                    <img src="https://www.magicpatterns.com/_next/image?url=https%3A%2F%2Fcdn.magicpatterns.com%2Fcatalog%2Fmanual%2FaP7XE5SCoKpaYRi1M7Gh5e.png&w=3840&q=75" alt="App" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <div class="flex items-center gap-3">
+                            <img src="https://cdn.magicpatterns.com/static/misc/avatars/amulya.jpeg" alt="User" class="w-10 h-10 rounded-full">
+                            <div>
+                                <p class="font-semibold text-sm">Mobile App</p>
+                                <p class="text-xs text-gray-500">by Amulya</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-200 hover:shadow-xl transition-shadow">
+                    <img src="https://www.magicpatterns.com/_next/image?url=https%3A%2F%2Fcdn.magicpatterns.com%2Fpreviews%2Fartifact%2F07d67894-c775-4940-90e8-2c0be5acd5e6.png&w=3840&q=75" alt="Dashboard" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <div class="flex items-center gap-3">
+                            <img src="https://cdn.magicpatterns.com/static/misc/avatars/jimmy-chan-vapi.jpeg" alt="User" class="w-10 h-10 rounded-full">
+                            <div>
+                                <p class="font-semibold text-sm">Admin Panel</p>
+                                <p class="text-xs text-gray-500">by Jimmy Chan</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-white to-blue-50 max-h-[800px]">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Loved by designers & developers</h2>
+                <p class="text-xl text-gray-600">See what people are saying</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-2xl p-6 shadow-lg border border-gray-200">
+                    <div class="flex items-center gap-3 mb-4">
+                        <img src="https://cdn.magicpatterns.com/assets/dan-mall.jpeg" alt="Dan Mall" class="w-12 h-12 rounded-full">
+                        <div>
+                            <p class="font-semibold">Dan Mall</p>
+                            <p class="text-sm text-gray-500">Design System Lead</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700">"Magic Patterns has completely transformed how we prototype. What used to take days now takes minutes."</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 shadow-lg border border-gray-200">
+                    <div class="flex items-center gap-3 mb-4">
+                        <img src="https://cdn.magicpatterns.com/assets/Austin-Pantall.jpeg" alt="Austin Pantall" class="w-12 h-12 rounded-full">
+                        <div>
+                            <p class="font-semibold">Austin Pantall</p>
+                            <p class="text-sm text-gray-500">Product Designer</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700">"The AI understands design patterns incredibly well. It's like having a senior designer on your team 24/7."</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 shadow-lg border border-gray-200">
+                    <div class="flex items-center gap-3 mb-4">
+                        <img src="https://cdn.magicpatterns.com/assets/sam.jpeg" alt="Sam" class="w-12 h-12 rounded-full">
+                        <div>
+                            <p class="font-semibold">Sam Rodriguez</p>
+                            <p class="text-sm text-gray-500">Frontend Developer</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700">"The code quality is impressive. Clean, semantic HTML that I can actually use in production."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-indigo-600 to-purple-600 max-h-[500px]">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">Start building today</h2>
+            <p class="text-xl text-white/90 mb-8">Join thousands of teams using Magic Patterns to prototype faster</p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button class="bg-white text-indigo-600 px-8 py-4 rounded-lg text-lg font-semibold hover:bg-gray-100 transition-colors shadow-lg">
+                    Get Started for Free
+                </button>
+                <button class="bg-indigo-500 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-indigo-400 transition-colors border-2 border-white/20">
+                    View Pricing
+                </button>
+            </div>
+            <p class="text-white/80 text-sm mt-6">No credit card required • Free forever plan available</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-white font-semibold mb-4">Product</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-white transition-colors">Features</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Pricing</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Changelog</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Roadmap</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white font-semibold mb-4">Resources</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-white transition-colors">Documentation</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Tutorials</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Blog</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Community</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white font-semibold mb-4">Company</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-white transition-colors">About</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Careers</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Contact</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Partners</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white font-semibold mb-4">Legal</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-white transition-colors">Privacy</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Terms</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Security</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Cookies</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row items-center justify-between">
+                <div class="flex items-center gap-2 mb-4 md:mb-0">
+                    <img src="https://www.magicpatterns.com/magicpatterns_logo_light.svg" alt="Magic Patterns" class="h-6">
+                </div>
+                <p class="text-sm text-gray-400">© 2024 Magic Patterns. All rights reserved.</p>
+                <div class="flex items-center gap-4 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"></path>
+                        </svg>
+                    </a>
+                    <a href="#" class="hover:text-white transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path>
+                        </svg>
+                    </a>
+                    <a href="#" class="hover:text-white transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
