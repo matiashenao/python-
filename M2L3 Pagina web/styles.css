@@ -1,0 +1,17 @@
+body {
+    font-family: Arial,sans-serif; /* Tipo de letra */
+    font-size: 12pt; /* Tamaño de letra */
+    background-color: #f0f0f0; /* Color de fondo */
+    color: #00000033; /* Color de texto */
+}
+
+h1 {
+    color: #2c3e50; /* Color del título */
+    font-family: Georgia, serif; /* Tipo de letra del título */
+    font-size: 24pt; /* Tamaño del título */
+}
+
+h2 {
+    color: #1760a9; /* Color del subtítulo */
+    font-size: 18pt; /* Tamaño del subtítulo */
+}

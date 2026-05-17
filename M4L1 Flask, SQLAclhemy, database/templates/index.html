@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario</title>
+</head>
+<body>
+    <h1>Diario del programador</h1>
+
+<form method="POST">
+    <input type="text" name="title" placeholder="Ingresa tu titulo aqui" required><br>
+    <input type="text" name="subtitle" placeholder="Ingresa tu subtitulo aqui" required><br>
+    <textarea name="text" placeholder="Escribe tu texto aqui..." required></textarea><br>
+    <button type="submit">Enviar</button>
+</form>
+
+    </form method="POST">
+
+    <h2>Notas guardadas:</h2>
+    <ul>
+        {% for card in cards %}
+            <li>{{card.title}}</li> <!-- cuando son comandos una sola llave, si son variable, doble llave -->
+            {% endfor %}
+    </ul>
+</body>
+</html>

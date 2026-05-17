@@ -1,0 +1,28 @@
+<!-- base.html -->
+<!-- Esta es la "plantilla madre". Otras páginas la heredarán -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Portafolio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Mi Portafolio</h1>
+        <nav>
+            <a href="/">Inicio</a> |
+            <a href="/projects">Proyectos</a> |
+            <a href="/contact">Contacto</a>
+        </nav>
+    </header>
+    <main>
+        {% block content %}
+        <!-- Aquí cada página pondrá su contenido -->
+        {% endblock %}
+    </main>
+    <footer>
+        <p>Hecho con ❤️ en Python</p>
+    </footer>
+</body>
+</html>
